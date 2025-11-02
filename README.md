@@ -1,296 +1,159 @@
-# SaaS Template Monorepo
+# test 1235 asd
 
-Modern, production-ready SaaS starter template with Next.js 15, NestJS 10+, and PostgreSQL.
+Bu proje **PareGEN** tarafından otomatik olarak oluşturulmuştur.
 
-## 🚀 Features
+## ✨ Özellikler
 
-- **Full-Stack TypeScript** - Type-safe across the entire stack
-- **Monorepo Architecture** - Turborepo for efficient builds and caching
-- **Modern Frontend** - Next.js 15 with App Router, Shadcn/UI, Tailwind CSS
-- **Robust Backend** - NestJS with TypeORM, PostgreSQL, JWT authentication
-- **Authentication** - Complete auth flow with JWT tokens
-- **CRUD Operations** - Example Projects module with full CRUD
-- **Docker Support** - Multi-stage Dockerfiles and docker-compose
-- **CI/CD** - GitHub Actions for automated testing and deployment
-- **Code Quality** - Biome for linting and formatting
-- **Type Safety** - Strict TypeScript configuration
+- User Authentication
+- Password Recovery
+- Data Management
+- Data Storage and Retrieval
+- Responsive User Interface
+- Payment Processing
 
-## 📦 Tech Stack
+## 🏗️ Mimari
 
-### Frontend
-- **Framework**: Next.js 15 (App Router)
-- **UI Library**: Shadcn/UI + Tailwind CSS
-- **State Management**: Zustand + TanStack Query
-- **Form Handling**: React Hook Form + Zod
-- **HTTP Client**: Axios
+Bu proje monorepo yapısında hazırlanmıştır:
 
-### Backend
-- **Framework**: NestJS 10+
-- **Database**: PostgreSQL 15
-- **ORM**: TypeORM
-- **Authentication**: JWT + Passport
-- **Validation**: class-validator + class-transformer
-- **Security**: Helmet, Argon2, CORS, Rate Limiting
+- `apps/frontend/` - Next.js 15 frontend uygulaması
+- `apps/api/` - NestJS backend API
+- `packages/database/` - TypeORM entities ve migrations
+- `packages/core/` - Shared types ve DTOs
+- `packages/ui/` - Shadcn/UI components
 
-### Shared Packages
-- **@saas-template/core** - Shared types, DTOs, constants
-- **@saas-template/database** - Database entities, migrations, config
-- **@saas-template/ui** - Reusable UI components
+## 🚀 Kurulum
 
-### DevOps
-- **Monorepo**: Turborepo
-- **Package Manager**: pnpm
-- **Containerization**: Docker + Docker Compose
-- **CI/CD**: GitHub Actions
-- **Code Quality**: Biome
-
-## 🏗️ Project Structure
-
-```
-.
-├── apps/
-│   ├── frontend/          # Next.js 15 application
-│   └── api/              # NestJS application
-├── packages/
-│   ├── core/             # Shared types, DTOs, constants
-│   ├── database/         # TypeORM entities and migrations
-│   └── ui/               # Shared UI components
-├── docker/
-│   ├── frontend/         # Frontend Dockerfile
-│   ├── api/              # API Dockerfile
-│   └── postgres/         # PostgreSQL config
-├── .github/
-│   └── workflows/        # CI/CD pipelines
-├── docker-compose.yml    # Docker orchestration
-├── turbo.json           # Turborepo configuration
-└── pnpm-workspace.yaml  # pnpm workspace configuration
-```
-
-## 🚦 Getting Started
-
-### Prerequisites
+### Ön Gereksinimler
 
 - Node.js 20+
 - pnpm 8+
-- PostgreSQL 15+ (or use Docker)
-- Docker & Docker Compose (optional)
+- PostgreSQL 15+
 
-### Installation
+### Lokal Kurulum
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd saas-template-monorepo
-   ```
-
-2. **Install dependencies**
-   ```bash
-   pnpm install
-   ```
-
-3. **Set up environment variables**
-   ```bash
-   # Backend
-   cp apps/api/env.example apps/api/.env.local
-   
-   # Frontend
-   cp apps/frontend/env.example apps/frontend/.env.local
-   
-   # Database
-   cp packages/database/env.example packages/database/.env
-   ```
-
-4. **Start PostgreSQL** (if not using Docker)
-   ```bash
-   # Or use Docker
-   docker-compose up -d postgres
-   ```
-
-5. **Run database migrations**
-   ```bash
-   cd packages/database
-   pnpm migration:run
-   ```
-
-6. **Start development servers**
-   ```bash
-   pnpm dev
-   ```
-
-   The following services will be available:
-   - Frontend: http://localhost:3000
-   - API: http://localhost:3001
-   - API Docs: http://localhost:3001/api/v1
-
-### Docker Setup
-
-Run the entire stack with Docker:
-
+1. **Bağımlılıkları yükle**
 ```bash
-docker-compose up -d
+pnpm install
 ```
 
-Services:
+2. **Environment dosyalarını ayarla**
+```bash
+# Backend
+cp apps/api/env.example apps/api/.env.local
+
+# Frontend
+cp apps/frontend/env.example apps/frontend/.env.local
+
+# Database
+cp packages/database/env.example packages/database/.env
+```
+
+3. **PostgreSQL veritabanını başlat**
+```bash
+# Docker ile
+docker-compose up -d postgres
+```
+
+4. **Migration'ları çalıştır**
+```bash
+cd packages/database
+pnpm migration:run
+```
+
+5. **Development server'ları başlat**
+```bash
+pnpm dev
+```
+
+Servisler:
 - Frontend: http://localhost:3000
 - API: http://localhost:3001
-- PostgreSQL: localhost:5432
+- API Docs: http://localhost:3001/api/v1
 
-## 📝 Available Scripts
+## 🚢 Deployment (Render)
 
-### Root Level
-- `pnpm dev` - Start all apps in development mode
-- `pnpm build` - Build all apps and packages
-- `pnpm lint` - Run linter on all packages
-- `pnpm typecheck` - Run TypeScript type checking
-- `pnpm clean` - Clean all build artifacts
+### Render'a Deploy
 
-### Backend (apps/api)
-- `pnpm dev` - Start in watch mode
-- `pnpm build` - Build for production
-- `pnpm start` - Start production server
+1. GitHub'a push edin
+2. https://dashboard.render.com/select-repo adresine gidin
+3. Repository'nizi seçin
+4. "Apply" butonuna tıklayın (render.yaml otomatik algılanır)
 
-### Frontend (apps/frontend)
-- `pnpm dev` - Start Next.js dev server
-- `pnpm build` - Build for production
-- `pnpm start` - Start production server
+### Manuel Ayarlamalar
 
-### Database (packages/database)
-- `pnpm migration:generate` - Generate new migration
-- `pnpm migration:run` - Run pending migrations
-- `pnpm migration:revert` - Revert last migration
+Deploy sonrası frontend service için:
 
-## 🔑 Environment Variables
+1. Render Dashboard → Frontend service
+2. Environment Variables → Add
+   - Key: `NEXT_PUBLIC_API_URL`
+   - Value: `https://your-api-service.onrender.com/api/v1`
+3. Save → Redeploy
 
-### Backend (.env.local)
-```env
-NODE_ENV=development
-PORT=3001
-API_PREFIX=/api/v1
+## 📦 Teknoloji Stack
 
-DB_HOST=localhost
-DB_PORT=5432
-DB_USERNAME=postgres
-DB_PASSWORD=postgres
-DB_NAME=saas_template
+### Frontend
+- **Framework**: Next.js 15 (App Router)
+- **UI**: Shadcn/UI + Tailwind CSS
+- **State**: TanStack Query
+- **HTTP**: Axios
 
-JWT_SECRET=your-secret-key
-JWT_EXPIRY=1d
+### Backend
+- **Framework**: NestJS 10+
+- **Database**: PostgreSQL 15 + TypeORM
+- **Auth**: JWT + Passport
+- **Validation**: class-validator
 
-CORS_ORIGIN=http://localhost:3000
-```
-
-### Frontend (.env.local)
-```env
-NEXT_PUBLIC_API_URL=http://localhost:3001/api/v1
-```
-
-## 🔐 Authentication Flow
-
-1. **Register**: POST `/api/v1/auth/register`
-   - Email and password (min 8 chars)
-   - Returns JWT token and user info
-
-2. **Login**: POST `/api/v1/auth/login`
-   - Email and password
-   - Returns JWT token and user info
-
-3. **Get Profile**: GET `/api/v1/auth/profile`
-   - Requires Bearer token
-   - Returns authenticated user info
-
-4. **Protected Routes**: All `/dashboard/*` routes require authentication
+### DevOps
+- **Monorepo**: Turborepo + pnpm
+- **Deployment**: Render
+- **CI/CD**: GitHub Actions (optional)
 
 ## 📚 API Endpoints
 
-### Authentication
-- `POST /api/v1/auth/register` - Register new user
-- `POST /api/v1/auth/login` - Login user
-- `GET /api/v1/auth/profile` - Get current user (protected)
+### Auth
+- `POST /api/v1/auth/register` - Kayıt ol
+- `POST /api/v1/auth/login` - Giriş yap
+- `GET /api/v1/auth/profile` - Profil bilgisi (protected)
 
-### Projects (Protected)
-- `GET /api/v1/projects` - List all user projects
-- `GET /api/v1/projects/:id` - Get project by ID
-- `POST /api/v1/projects` - Create new project
-- `PUT /api/v1/projects/:id` - Update project
-- `DELETE /api/v1/projects/:id` - Delete project (soft delete)
 
-## 🏛️ Architecture
+### SubscriptionPlan
+- `GET /api/v1/subscription-plans` - Tümünü listele
+- `GET /api/v1/subscription-plans/:id` - Detay
+- `POST /api/v1/subscription-plans` - Yeni oluştur
+- `PUT /api/v1/subscription-plans/:id` - Güncelle
+- `DELETE /api/v1/subscription-plans/:id` - Sil
 
-This template follows Clean Architecture principles:
+### Data
+- `GET /api/v1/datas` - Tümünü listele
+- `GET /api/v1/datas/:id` - Detay
+- `POST /api/v1/datas` - Yeni oluştur
+- `PUT /api/v1/datas/:id` - Güncelle
+- `DELETE /api/v1/datas/:id` - Sil
 
-- **Domain Layer**: Entities and business logic (packages/database)
-- **Application Layer**: Use cases and services (modules/*/services)
-- **Infrastructure Layer**: Database, external services (core/database)
-- **Interface Layer**: Controllers, DTOs, HTTP (modules/*/controllers)
-
-See [ARCHITECTURE.md](./ARCHITECTURE.md) for detailed information.
+### UserSubscription
+- `GET /api/v1/user-subscriptions` - Tümünü listele
+- `GET /api/v1/user-subscriptions/:id` - Detay
+- `POST /api/v1/user-subscriptions` - Yeni oluştur
+- `PUT /api/v1/user-subscriptions/:id` - Güncelle
+- `DELETE /api/v1/user-subscriptions/:id` - Sil
 
 ## 🧪 Testing
 
 ```bash
-# Run all tests
+# Tüm testleri çalıştır
 pnpm test
 
-# Run tests in watch mode
+# Watch mode
 pnpm test:watch
 
-# Run e2e tests
+# E2E tests
 pnpm test:e2e
 ```
 
-## 🚢 Deployment
-
-### Docker Deployment
-
-1. Build images:
-   ```bash
-   docker-compose build
-   ```
-
-2. Start services:
-   ```bash
-   docker-compose up -d
-   ```
-
-### Manual Deployment
-
-1. Build all packages:
-   ```bash
-   pnpm build
-   ```
-
-2. Set production environment variables
-
-3. Run migrations:
-   ```bash
-   cd packages/database
-   NODE_ENV=production pnpm migration:run
-   ```
-
-4. Start services:
-   ```bash
-   # API
-   cd apps/api
-   NODE_ENV=production node dist/main.js
-   
-   # Frontend
-   cd apps/frontend
-   pnpm start
-   ```
-
-## 🤝 Contributing
-
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for development guidelines.
-
-## 📄 License
+## 📝 Lisans
 
 MIT
 
-## 🙏 Acknowledgments
+---
 
-- [Next.js](https://nextjs.org/)
-- [NestJS](https://nestjs.com/)
-- [Shadcn/UI](https://ui.shadcn.com/)
-- [Turborepo](https://turbo.build/)
-- [TypeORM](https://typeorm.io/)
-
+**Powered by PareGEN** 🚀
